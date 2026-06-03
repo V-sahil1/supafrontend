@@ -21,7 +21,6 @@ export const ColorMasterCategoryFields = (totalCount: number = 0): FormField[] =
       placeholder: 'Enter sort order',
       initialValue: totalCount + 1,
       rules: [
-        ...numberRules,
         {
           validator: (_, value) => {
             if (value < 1) {
@@ -36,16 +35,16 @@ export const ColorMasterCategoryFields = (totalCount: number = 0): FormField[] =
       ],
     },
     {
-        label: "Status",
-        name: "status",
-        type: "radio",
-        placeholder: "Select status",
-        initialValue: 'active',
-        rules: [{ required: true, message: 'Please select a status' }],
-        options: [
-            { value: 'active', label: 'Active' },
-            { value: 'inactive', label: 'Inactive' },
-        ],
+      label: "Status",
+      name: "status",
+      type: "radio",
+      placeholder: "Select status",
+      initialValue: 'active',
+      rules: [{ required: true, message: 'Please select a status' }],
+      options: [
+        { value: 'active', label: 'Active' },
+        { value: 'inactive', label: 'Inactive' },
+      ],
     }
   ];
 };

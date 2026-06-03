@@ -120,6 +120,7 @@ const LeadContactModel: React.FC<LeadContactModelProps> = ({
     loading?: boolean;
     showAddressFields?: boolean;
     initialValues?: any;
+    isEdit?: boolean;
   }> = ({
     form,
     formFields,
@@ -129,91 +130,97 @@ const LeadContactModel: React.FC<LeadContactModelProps> = ({
     loading = false,
     showAddressFields = true,
     initialValues,
+    isEdit = false,
   }) => {
-    const renderFormField = (fieldKey: string) => {
-      const field = formFields[fieldKey];
-      const isAddressField =
-        fieldKey.includes('address') ||
-        fieldKey === 'city' ||
-        fieldKey === 'zipCode' ||
-        fieldKey === 'countryId' ||
-        fieldKey === 'stateId';
+      const renderFormField = (fieldKey: string) => {
+        const field = formFields[fieldKey];
+        const isAddressField =
+          fieldKey.includes('address') ||
+          fieldKey === 'city' ||
+          fieldKey === 'zipCode' ||
+          fieldKey === 'countryId' ||
+          fieldKey === 'stateId';
 
-      // Don't render address fields if showAddressFields is false
-      if (!showAddressFields && isAddressField) {
-        return null;
-      }
+        // Don't render address fields if showAddressFields is false
+        if (!showAddressFields && isAddressField) {
+          return null;
+        }
 
-      return (
-        <Form.Item
-          key={fieldKey}
-          label={field.label}
-          name={field.name}
-          rules={field.rules}
-          initialValue={initialValues?.[field.name]}
-        >
-          {fieldKey.includes('phone') || fieldKey === 'zipCode' ? (
-            <Input
-              type="number"
-              placeholder={
-                fieldKey === 'zipCode'
-                  ? 'Enter zip/postal code'
-                  : `1234567890${fieldKey === 'secondaryPhone' ? ' (optional)' : ''}`
-              }
-              minLength={10}
-              maxLength={fieldKey === 'zipCode' ? 4 : 15}
-              onWheel={(e) => e.currentTarget.blur()}
-              onKeyPress={e => {
-                if (!/[0-9]/.test(e.key)) {
-                  e.preventDefault();
+        return (
+          <Form.Item
+            key={fieldKey}
+            label={field.label}
+            name={field.name}
+            rules={field.rules}
+            initialValue={initialValues?.[field.name]}
+          >
+            {fieldKey.includes('phone') || fieldKey === 'zipCode' ? (
+              <Input
+                type="number"
+                placeholder={
+                  fieldKey === 'zipCode'
+                    ? 'Enter zip/postal code'
+                    : `1234567890${fieldKey === 'secondaryPhone' ? ' (optional)' : ''}`
                 }
-              }}
-            />
-          ) : fieldKey === 'email' ? (
-            <Input type="email" placeholder="Enter email" />
-          ) : fieldKey === 'countryId' || fieldKey === 'stateId' ? (
-            <Select
-              placeholder={fieldKey === 'countryId' ? 'Select country' : 'Select state/region'}
-              onChange={
-                fieldKey === 'countryId'
-                  ? (value: any) => {
+                minLength={10}
+                maxLength={fieldKey === 'zipCode' ? 4 : 15}
+                onWheel={(e) => e.currentTarget.blur()}
+                onKeyPress={e => {
+                  if (!/[0-9]/.test(e.key)) {
+                    e.preventDefault();
+                  }
+                }}
+              />
+            ) : fieldKey === 'email' ? (
+              <Input
+                type="email"
+                placeholder="Enter email"
+                readOnly={isEdit}
+                className={isEdit ? 'bg-gray-100 cursor-not-allowed text-gray-500' : ''}
+              />
+            ) : fieldKey === 'countryId' || fieldKey === 'stateId' ? (
+              <Select
+                placeholder={fieldKey === 'countryId' ? 'Select country' : 'Select state/region'}
+                onChange={
+                  fieldKey === 'countryId'
+                    ? (value: any) => {
                       form.setFieldsValue({ stateId: undefined });
                     }
-                  : undefined
-              }
-              options={fieldKey === 'countryId' ? countryOptions : stateOptions}
-            />
-          ) : (
-            <Input placeholder={`Enter ${field.label.toLowerCase()}`} />
-          )}
-        </Form.Item>
+                    : undefined
+                }
+                options={fieldKey === 'countryId' ? countryOptions : stateOptions}
+              />
+            ) : (
+              <Input placeholder={`Enter ${field.label.toLowerCase()}`} />
+            )}
+          </Form.Item>
+        );
+      };
+
+      return (
+        <Form form={form} layout="vertical">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {Object.keys(formFields).map(key => (
+              <div key={key}>{renderFormField(key)}</div>
+            ))}
+          </div>
+
+          <div className="flex justify-end gap-2 mt-6">
+            <Button onClick={onCancel} icon={<IconX size={16} />}>
+              Cancel
+            </Button>
+            {!disableSave && <Button
+              type="primary"
+              onClick={onSubmit}
+              loading={loading}
+              icon={<IconUserCheck size={16} />}
+            >
+              {submitText}
+            </Button>}
+          </div>
+        </Form>
       );
     };
-
-    return (
-      <Form form={form} layout="vertical">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {Object.keys(formFields).map(key => (
-            <div key={key}>{renderFormField(key)}</div>
-          ))}
-        </div>
-
-        <div className="flex justify-end gap-2 mt-6">
-          <Button onClick={onCancel} icon={<IconX size={16} />}>
-            Cancel
-          </Button>
-          {!disableSave && <Button
-            type="primary"
-            onClick={onSubmit}
-            loading={loading}
-            icon={<IconUserCheck size={16} />}
-          >
-            {submitText}
-          </Button>}
-        </div>
-      </Form>
-    );
-  };
 
   useEffect(() => {
     if (contacts.length === 1) {
@@ -448,6 +455,7 @@ const LeadContactModel: React.FC<LeadContactModelProps> = ({
                   loading={loading}
                   showAddressFields={true}
                   initialValues={contact}
+                  isEdit={true}
                 />
               </div>
             )}

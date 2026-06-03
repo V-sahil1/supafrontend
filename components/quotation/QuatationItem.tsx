@@ -82,7 +82,7 @@ export const QuatationItem: React.FC<QuatationItemProps> = React.memo(
                 {item.itemDescription ? item.itemDescription : item.shortDescription}
               </p>
             </Tooltip>
-            {isSelected && (
+            {/* {isSelected && (
               <Tooltip title="Edit">
                 <IconPencil
                   size={15}
@@ -90,7 +90,7 @@ export const QuatationItem: React.FC<QuatationItemProps> = React.memo(
                   onClick={() => setIsEdited(prev => ({ ...prev, item: true }))}
                 />
               </Tooltip>
-            )}
+            )} */}
             <div>
               {isSelected && (
                 <div
@@ -134,7 +134,7 @@ export const QuatationItem: React.FC<QuatationItemProps> = React.memo(
             <InputNumber
               min={1}
               step={1}
-              max={200}
+              // max={200}
               precision={0}
               value={quantity}
               ref={quantityRef}

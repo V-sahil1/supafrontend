@@ -20,10 +20,11 @@ interface QuatationItemProps {
   isReadOnly?: boolean;
   quantityRef?: React.RefObject<Record<string, HTMLInputElement | null>>;
   type?: 'item' | 'complimentry' | 'discount' | 'note';
+  onQuantityUpdate?: (itemId: string, quantity: number) => Promise<void>;
 }
 
 export const QuatationExtraItem: React.FC<QuatationItemProps> = React.memo(
-  ({ onToggleAdd, onItemQuantityChange, form, isReadOnly, quantityRef, type }) => {
+  ({ onToggleAdd, onItemQuantityChange, form, isReadOnly, quantityRef, type, onQuantityUpdate }) => {
     const [added, setAdded] = useState(false);
     const { priceMaster, status } = useAppSelector((state: RootState) => state.masterPriceList);
     const { selectedFilters, quoteDetails } = useAppSelector((state: RootState) => state.quotation);
@@ -239,6 +240,7 @@ export const QuatationExtraItem: React.FC<QuatationItemProps> = React.memo(
               }
               quantityRef={el => (quantityRef.current[item.priceListItemId] = el)}
               onQuantityChange={onItemQuantityChange}
+              onQuantityUpdate={onQuantityUpdate}
               isSelected={items?.some(
                 itemData => itemData.priceListItemId === item.priceListItemId
               )}

@@ -270,12 +270,52 @@ const StructuralEngineerAssignment: React.FC<StructuralEngineerAssignmentProps> 
         //   return <span style={{ color: '#999', fontSize: '12px' }}>-</span>;
         // }
 
+        const isEngineerAssigned = !!record?.version?.structuralEngineer?.id;
+
+        if (!hasReport) {
+          return (
+            <div style={{ display: 'flex', gap: '4px' }}>
+              <Tooltip title="Compaction report is missing or required">
+                <div
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (isEngineerAssigned) {
+                      message.error('Compaction report is missing or required');
+                    }
+                  }}
+                  style={{
+                    display: 'inline-block',
+                    cursor: isEngineerAssigned ? 'not-allowed' : 'default',
+                  }}
+                >
+                  <Button
+                    disabled={true}
+                    type="default"
+                    size="small"
+                    icon={
+                      currentFile ? <IconEdit size={14} className="mt-1" /> : <IconUpload size={14} />
+                    }
+                    style={{
+                      height: '24px',
+                      fontSize: '12px',
+                      padding: '0 8px',
+                      pointerEvents: 'none',
+                    }}
+                  >
+                    {currentFile ? 'Replace' : 'Upload'}
+                  </Button>
+                </div>
+              </Tooltip>
+            </div>
+          );
+        }
+
         return (
           <div style={{ display: 'flex', gap: '4px' }}>
             <div onClick={() => handleUploadClick(record)}>
               <Upload {...uploadProps} accept=".pdf">
                 <Button
-                  disabled={!record?.version?.structuralEngineer?.id}
+                  disabled={!isEngineerAssigned}
                   type="default"
                   size="small"
                   icon={

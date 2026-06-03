@@ -272,6 +272,7 @@ const ItemsPanel: React.FC<ItemsPanelProps> = ({
                     key={'extra-item'}
                     onToggleAdd={handleItemAdd}
                     onItemQuantityChange={handleItemQuantityChange}
+                    onQuantityUpdate={onItemQuantityUpdate}
                     form={form}
                     isReadOnly={isReadOnly}
                     quantityRef={quantityRefs}

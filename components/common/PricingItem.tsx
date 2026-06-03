@@ -37,6 +37,11 @@ export const PricingItem = ({
   handleFetchItemCondition,
   isEditable = true,
 }: PricingItemProps) => {
+  const isCompactionReportItem =
+    item?.name?.toLowerCase().includes('compaction report') ||
+    item?.itemDescription?.toLowerCase().includes('compaction report') ||
+    item?.shortDescription?.toLowerCase().includes('compaction report');
+
   return (
     <div
       key={item.categoryItemId}
@@ -90,6 +95,7 @@ export const PricingItem = ({
           <TooltipButton
             title="Copy"
             type="text"
+            disabled={isCompactionReportItem}
             icon={<IconCopy size={18} />}
             onClick={e => {
               e.stopPropagation();
@@ -100,6 +106,7 @@ export const PricingItem = ({
           <TooltipButton
             title="Edit"
             type="text"
+            disabled={isCompactionReportItem}
             icon={<IconEdit size={18} />}
             onClick={e => {
               e.stopPropagation();
@@ -112,6 +119,7 @@ export const PricingItem = ({
             <Popconfirm
               title="Do you want to InActivate pricelist item?"
               okText="InActive"
+              disabled={isCompactionReportItem}
               onCancel={e => e.stopPropagation()}
               onConfirm={e => {
                 e.stopPropagation();
@@ -122,7 +130,8 @@ export const PricingItem = ({
               <TooltipButton
                 title="InActive"
                 type="text"
-                icon={<IconTrash color="red" size={18} />}
+                disabled={isCompactionReportItem}
+                icon={<IconTrash color={isCompactionReportItem ? undefined : 'red'} size={18} />}
                 onClick={e => {
                   e.stopPropagation();
                   setSelectedPricelist(item);
@@ -133,6 +142,7 @@ export const PricingItem = ({
             <TooltipButton
               title="Active"
               type="text"
+              disabled={isCompactionReportItem}
               icon={<IconPlus size={18} />}
               onClick={e => {
                 e.stopPropagation();

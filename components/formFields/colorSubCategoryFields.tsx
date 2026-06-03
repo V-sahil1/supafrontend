@@ -29,7 +29,6 @@ export const ColorSubCategoryFields = (
       placeholder: 'Enter sort order',
       initialValue: totalCount + 1,
       rules: [
-        ...numberRules,
         {
           validator: (_, value) => {
             if (value < 1) {
@@ -47,7 +46,7 @@ export const ColorSubCategoryFields = (
       render: (
         <CustomBulkSelect
           options={supplierOptions}
-          onChange={() => {}}
+          onChange={() => { }}
           placeholder="Select the Suppliers"
           notFoundContent={<NoDataMessage label="Supplier" link={SystemRoutes.SUPPLIER} />}
         />
@@ -86,7 +85,7 @@ export const ColorSubCategoryFields = (
       render: (
         <CustomBulkSelect
           options={groupOptions}
-          onChange={() => {}}
+          onChange={() => { }}
           placeholder="Select the Group"
           notFoundContent={<NoDataMessage label="Color Group" link={SystemRoutes.COLOR_GROUP} />}
         />

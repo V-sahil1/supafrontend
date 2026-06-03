@@ -36,14 +36,17 @@ export default function MyProfile() {
     try {
       setLoading(true);
       const formData = new FormData();
-      formData.append('firm_name', values.firmName);
+      formData.append('firmName', values.firmName);
       formData.append('slogan', values.slogan);
       formData.append('name', values.name);
-      formData.append('phone', values.phone);
-      formData.append('license_number', values.license_number);
-      formData.append('abn_number', values.abn_number);
+      formData.append('phoneNumber', values.phone);
+      formData.append('registrationNumber', values.license_number);
+      formData.append('abnNumber', values.abn_number);
+      if (user?.companyId) {
+        formData.append('companyId', user.companyId);
+      }
       if (values?.logo?.length > 0 && values.logo[0]?.originFileObj) {
-        formData.append('image', values.logo[0].originFileObj);
+        formData.append('logo', values.logo[0].originFileObj);
       }
       const response = await dispatch(updateUserThunk(formData)).unwrap();
       message.success(response.message);

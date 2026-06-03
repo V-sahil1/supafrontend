@@ -39,7 +39,7 @@ export default function AuthValidator({ children }) {
     return path?.replace(/\/+$/, '');
   }
   const normalizedPath = normalizePath(pathname);
-  const isPublicRoute = publicRoutes.includes(normalizedPath) || normalizedPath.startsWith('/external') || normalizedPath.startsWith('/quotation/view');
+  const isPublicRoute = publicRoutes?.includes(normalizedPath) || normalizedPath?.startsWith('/external') || normalizedPath?.startsWith('/quotation/view');
 
   useEffect(() => {
     let timeoutId: NodeJS.Timeout;
@@ -81,6 +81,13 @@ export default function AuthValidator({ children }) {
         if (effectiveUser && effectiveUser.isOnboardingFinished === false && normalizedPath !== '/onboarding') {
           setAuthState('redirecting');
           timeoutId = setTimeout(() => router.replace('/onboarding'), 300);
+          return;
+        }
+
+        // If authenticated user has finished onboarding, restrict them from onboarding route
+        if (effectiveUser && effectiveUser.isOnboardingFinished === true && normalizedPath === '/onboarding') {
+          setAuthState('redirecting');
+          timeoutId = setTimeout(() => router.replace('/'), 300);
           return;
         }
 

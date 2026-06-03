@@ -57,7 +57,7 @@ export default function Onboarding() {
     });
 
     try {
-      await dispatch(updateCompanyOnboarding({payload:formData, id: user?.company?.companyId})).unwrap();
+      await dispatch(updateCompanyOnboarding({ payload: formData, id: user?.company?.companyId })).unwrap();
       message.success('Company details saved');
       await dispatch(getUserThunk()).unwrap();// Refresh user data to get updated company info
       router.push('/');
@@ -83,11 +83,7 @@ export default function Onboarding() {
           <Form.Item
             label="Address 1"
             name={['address', 'addressLine1']}
-            required
-            rules={[
-              { required: true, message: 'Address line 1 is required' },
-              ...addressLine1Rules,
-            ]}
+            rules={addressLine1Rules}
           >
             <Input />
           </Form.Item>
@@ -125,7 +121,7 @@ export default function Onboarding() {
         </div>
 
         <Form.Item label="Website" name="website" rules={websiteRules}>
-          <Input  type="url"/>
+          <Input type="url" />
         </Form.Item>
 
         <Form.Item
