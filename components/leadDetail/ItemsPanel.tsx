@@ -65,13 +65,13 @@ const ItemsPanel: React.FC<ItemsPanelProps> = ({
       }, [])
     ) || [];
 
-    // Get extra items (items without priceListItemId)
+    // Get extra items (items without priceListItemId or marked as extraItem)
     const extraItems = items
-      ?.filter(item => !item.priceListItemId)
+      ?.filter(item => !item.priceListItemId || item.extraItem)
       .map(item => ({
         ...item,
         itemName: item.itemDescription || item.shortDescription || 'Extra Item',
-        priceListItemId: item.quotationVersionItemId, // Use quotationVersionItemId as fallback
+        priceListItemId: item.priceListItemId || item.quotationVersionItemId, // Use priceListItemId if present, else fallback
         isExtraItem: true,
       }));
 
@@ -164,7 +164,9 @@ const ItemsPanel: React.FC<ItemsPanelProps> = ({
 
   const handleItemQuantityUpdate = async (itemId: string, quantity: number) => {
     try {
-      const priceItem = items.find(i => i.priceListItemId === itemId);
+      const priceItem = items.find(
+        i => i.priceListItemId === itemId || i.quotationVersionItemId === itemId
+      );
       if (!priceItem?.quotationVersionItemId) return;
 
       // Only update if quantity has changed

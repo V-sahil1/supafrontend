@@ -135,15 +135,18 @@ export default function Header({
   const handleSignOut = async () => {
     try {
       setIsLogoutLoading(true);
-      const response = await dispatch(logoutThunk()).unwrap();
+      await dispatch(logoutThunk()).unwrap();
       message.success('logout successfully');
+    } catch (e) {
+      console.error('Logout API call failed:', e);
+      // We still want to log out client-side even if the server-side logout request fails.
+    } finally {
       dispatch(logout());
       persister.purge();
+      localStorage.removeItem('accessToken');
+      localStorage.removeItem('refreshToken');
       router.push(SystemRoutes.LOGIN);
       setIsLogoutModalOpen(false);
-    } catch (e) {
-      message.error(e);
-    } finally {
       setIsLogoutLoading(false);
     }
   };

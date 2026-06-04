@@ -101,9 +101,10 @@ export const Range: React.FC = () => {
     let response;
     try {
       if (editingRow?.isNew) {
-        delete editingRow.rangeId;
-        delete editingRow.isNew;
-        const formData = formDataGenerator(editingRow);
+        const dataToSend = { ...editingRow };
+        delete dataToSend.rangeId;
+        delete dataToSend.isNew;
+        const formData = formDataGenerator(dataToSend);
         response = await dispatch(createRange(formData)).unwrap();
         message.success('Range created successfully');
       } else {
@@ -115,7 +116,8 @@ export const Range: React.FC = () => {
           setEditingRow(null);
           return;
         }
-        (delete updatedFields.rangeId, updatedFields.isNew);
+        delete updatedFields.rangeId;
+        delete updatedFields.isNew;
         response = await dispatch(
           updateRange({ data: formDataGenerator(updatedFields), id })
         ).unwrap();
@@ -275,26 +277,26 @@ export const Range: React.FC = () => {
             fileList={
               editingRow?.logoUrl
                 ? [
-                    {
-                      uid: '-1',
-                      name:
-                        editingRow?.logoUrl instanceof File ? editingRow?.logoUrl?.name : 'Logo',
-                      status: 'done',
-                      url:
-                        editingRow?.logoUrl instanceof File
-                          ? URL.createObjectURL(editingRow?.logoUrl)
-                          : editingRow?.logoUrl,
-                    },
-                  ]
+                  {
+                    uid: '-1',
+                    name:
+                      editingRow?.logoUrl instanceof File ? editingRow?.logoUrl?.name : 'Logo',
+                    status: 'done',
+                    url:
+                      editingRow?.logoUrl instanceof File
+                        ? URL.createObjectURL(editingRow?.logoUrl)
+                        : editingRow?.logoUrl,
+                  },
+                ]
                 : record?.logoUrl && typeof record?.logoUrl === 'string'
                   ? [
-                      {
-                        uid: '-1',
-                        name: 'Logo',
-                        status: 'done',
-                        url: record?.logoUrl,
-                      },
-                    ]
+                    {
+                      uid: '-1',
+                      name: 'Logo',
+                      status: 'done',
+                      url: record?.logoUrl,
+                    },
+                  ]
                   : []
             }
           >
@@ -334,26 +336,26 @@ export const Range: React.FC = () => {
             fileList={
               editingRow?.headerUrl
                 ? [
-                    {
-                      uid: '-1',
-                      name:
-                        editingRow.headerUrl instanceof File ? editingRow.headerUrl.name : 'Header',
-                      status: 'done',
-                      url:
-                        editingRow.headerUrl instanceof File
-                          ? URL.createObjectURL(editingRow.headerUrl)
-                          : editingRow.headerUrl,
-                    },
-                  ]
+                  {
+                    uid: '-1',
+                    name:
+                      editingRow.headerUrl instanceof File ? editingRow.headerUrl.name : 'Header',
+                    status: 'done',
+                    url:
+                      editingRow.headerUrl instanceof File
+                        ? URL.createObjectURL(editingRow.headerUrl)
+                        : editingRow.headerUrl,
+                  },
+                ]
                 : record.headerUrl && typeof record.headerUrl === 'string'
                   ? [
-                      {
-                        uid: '-1',
-                        name: 'Header',
-                        status: 'done',
-                        url: record.headerUrl,
-                      },
-                    ]
+                    {
+                      uid: '-1',
+                      name: 'Header',
+                      status: 'done',
+                      url: record.headerUrl,
+                    },
+                  ]
                   : []
             }
           >
@@ -414,6 +416,7 @@ export const Range: React.FC = () => {
               disabled={isDisabled}
               onWheel={e => e.currentTarget.blur()}
               min={1}
+              onKeyDown={e => (e.key === 'ArrowUp' || e.key === 'ArrowDown') && e.preventDefault()}
               max={range?.length + (editingRow?.isNew ? 1 : 0)}
             />
             {error?.sortOrder && <div className="text-red-500">{error.sortOrder}</div>}
@@ -506,7 +509,7 @@ export const Range: React.FC = () => {
             type="primary"
             icon={<IconPlus size={16} />}
             onClick={handleAdd}
-            disabled={!!editingRow}
+            disabled={isDisabled}
           >
             New
           </Button>
@@ -532,9 +535,8 @@ export const Range: React.FC = () => {
         title={isModalOpen.type === 'activate' ? 'Activate item?' : 'Deactivate item?'}
         message={
           isModalOpen.row
-            ? `Are you sure you want to ${
-                isModalOpen.type === 'activate' ? 'activate' : 'deactivate'
-              } "${isModalOpen.row.name}"?`
+            ? `Are you sure you want to ${isModalOpen.type === 'activate' ? 'activate' : 'deactivate'
+            } "${isModalOpen.row.name}"?`
             : 'Confirm Action'
         }
         type={isModalOpen.type === 'activate' ? 'success' : 'warning'}

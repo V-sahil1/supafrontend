@@ -243,7 +243,9 @@ const QuotationManager = () => {
 
   const handleItemQuantityUpdate = async (itemId: string, quantity: number) => {
     try {
-      const priceItem = items.find(i => i.priceListItemId === itemId);
+      const priceItem = items.find(
+        i => i.priceListItemId === itemId || i.quotationVersionItemId === itemId
+      );
       if (!priceItem?.quotationVersionItemId) return;
 
 

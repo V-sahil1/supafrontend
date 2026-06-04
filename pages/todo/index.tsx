@@ -115,10 +115,10 @@ const TodosPage: React.FC = () => {
       title: (
         <div>
           <span>Job Address</span>
-          <Input
+          {/* <Input
             value={instantFilters.jobAddress}
             onChange={e => setParams({ jobAddress: e.target.value })}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'jobAddress',
@@ -129,10 +129,10 @@ const TodosPage: React.FC = () => {
       title: (
         <div>
           <span>Task Name</span>
-          <Input
+          {/* <Input
             value={instantFilters.taskName}
             onChange={e => setParams({ taskName: e.target.value })}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'taskName',
@@ -143,7 +143,7 @@ const TodosPage: React.FC = () => {
       title: (
         <div className="flex flex-col">
           <span>Booking Date</span>
-          <DateFilterDropdown
+          {/* <DateFilterDropdown
             onFilter={(type, dates) => {
               const from = dates ? dates[0].toISOString() : '';
               const to = dates ? dates[1].toISOString() : '';
@@ -152,7 +152,7 @@ const TodosPage: React.FC = () => {
             onClear={() => {
               setParams({ bookingDateFrom: '', bookingDateTo: '' });
             }}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'bookingDate',
@@ -164,7 +164,7 @@ const TodosPage: React.FC = () => {
       title: (
         <div className="flex flex-col">
           <span>Start Date</span>
-          <DateFilterDropdown
+          {/* <DateFilterDropdown
             onFilter={(type, dates) => {
               const from = dates ? dates[0].toISOString() : '';
               const to = dates ? dates[1].toISOString() : '';
@@ -173,7 +173,7 @@ const TodosPage: React.FC = () => {
             onClear={() => {
               setParams({ startDateFrom: '', startDateTo: '' });
             }}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'startDate',
@@ -185,7 +185,7 @@ const TodosPage: React.FC = () => {
       title: (
         <div className="flex flex-col">
           <span>Supplier</span>
-          <Select
+          {/* <Select
             mode="multiple"
             value={instantFilters.supplier ? instantFilters.supplier.split(',').filter(Boolean) : []}
             onChange={values => setParams({ supplier: values.join(',') })}
@@ -193,7 +193,7 @@ const TodosPage: React.FC = () => {
             allowClear
             showSearch
             optionFilterProp="label"
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'supplierName',
@@ -215,13 +215,13 @@ const TodosPage: React.FC = () => {
     label: string;
     count: number;
   }> = [
-    { type: 'all', label: 'All', count: counters?.allCount ?? 0 },
-    { type: 'today', label: 'Today', count: counters?.todayCount ?? 0 },
-    { type: 'tomorrow', label: 'Tomorrow', count: counters?.tomorrowCount ?? 0 },
-    { type: 'this-week', label: 'This Week', count: counters?.thisWeekCount ?? 0 },
-    { type: 'next-week', label: 'Next Week', count: counters?.nextWeekCount ?? 0 },
-    { type: 'overdue', label: 'Overdue', count: counters?.overdueCount ?? 0 },
-  ];
+      { type: 'all', label: 'All', count: counters?.allCount ?? 0 },
+      { type: 'today', label: 'Today', count: counters?.todayCount ?? 0 },
+      { type: 'tomorrow', label: 'Tomorrow', count: counters?.tomorrowCount ?? 0 },
+      { type: 'this-week', label: 'This Week', count: counters?.thisWeekCount ?? 0 },
+      { type: 'next-week', label: 'Next Week', count: counters?.nextWeekCount ?? 0 },
+      { type: 'overdue', label: 'Overdue', count: counters?.overdueCount ?? 0 },
+    ];
 
   const menu = (
     <Menu
@@ -270,12 +270,12 @@ const TodosPage: React.FC = () => {
         <h1 className="text-2xl font-bold leading-tight">Todo</h1>
         <div className="order-3 lg:order-2 lg:flex-1 lg:px-2">
           <div className="overflow-x-auto">
-          <TimelineActionsBar
-            tabs={filterOptions}
-            onTabChange={handleFilterTabChange}
-            isActionShow={false}
-            isCountShow={true}
-          />
+            <TimelineActionsBar
+              tabs={filterOptions}
+              onTabChange={handleFilterTabChange}
+              isActionShow={false}
+              isCountShow={true}
+            />
           </div>
         </div>
         <Space className="order-2 self-start lg:order-3 lg:self-auto">

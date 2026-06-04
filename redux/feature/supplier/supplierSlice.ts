@@ -145,8 +145,7 @@ const supplierSlice = createSlice({
       state.status.supplier.create = Status.PENDING;
     });
     builder.addCase(createSupplier.fulfilled, (state, action) => {
-      const { supplier, contacts } = action.payload;
-      state.suppliers.unshift({ ...supplier, contacts });
+      state.suppliers.unshift(action.payload);
       state.status.supplier.create = Status.SUCCESS;
     });
     builder.addCase(createSupplier.rejected, state => {

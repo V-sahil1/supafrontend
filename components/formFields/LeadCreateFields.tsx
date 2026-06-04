@@ -27,6 +27,7 @@ export const useLeadCreateFields = (
   const dispatch = useAppDispatch();
   const { leadSource, status } = useAppSelector(state => state.sales.leadSource);
   const { setting } = useAppSelector(state => state.sales.setting);
+  const { isAuthenticated } = useAppSelector(state => state.auth);
   const isOptional = (type: 'email' | 'phone') => {
     const option = setting?.leadMandatoryOption;
 
@@ -91,10 +92,10 @@ export const useLeadCreateFields = (
   }
 
   useEffect(() => {
-    if (status.fetch === Status.IDLE) {
+    if (isAuthenticated && status.fetch === Status.IDLE) {
       getLeadSources();
     }
-  }, [status.fetch]);
+  }, [status.fetch, isAuthenticated]);
 
   const handleAddSource = () => {
     dispatch(setAddInstSourceModal(true));

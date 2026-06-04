@@ -62,6 +62,7 @@ const Leads = () => {
   const addInstSourceModal = useAppSelector(state => state.lead.addInstSourceModal);
   const { setting, status: settingStatus } = useAppSelector(state => state.sales.setting);
   const { leadSource, status: leadSourceStatus } = useAppSelector(state => state.sales.leadSource);
+  const { isAuthenticated } = useAppSelector(state => state.auth);
   const [openLeadCreateModal, setOpenLeadCreateModal] = useState(false);
   const [showConflictModal, setShowConflictModal] = useState(false);
   const [pendingLeadData, setPendingLeadData] = useState<createLeadPayload | null>(null);
@@ -101,14 +102,16 @@ const Leads = () => {
   }, [dispatch]);
 
   useEffect(() => {
-    fetchData();
-  }, [filters?.search]);
+    if (isAuthenticated) {
+      fetchData();
+    }
+  }, [filters?.search, isAuthenticated]);
 
   useEffect(() => {
-    if (settingStatus.fetch === Status.IDLE) {
+    if (isAuthenticated && settingStatus.fetch === Status.IDLE) {
       fetchSalesSetting();
     }
-  }, [settingStatus.fetch]);
+  }, [settingStatus.fetch, isAuthenticated]);
 
   async function getLeadSources() {
     try {
@@ -119,11 +122,10 @@ const Leads = () => {
   }
 
   useEffect(() => {
-    if (leadSourceStatus.fetch === Status.IDLE) {
-      console.log("logout");
+    if (isAuthenticated && leadSourceStatus.fetch === Status.IDLE) {
       getLeadSources();
     }
-  }, [leadSourceStatus.fetch]);
+  }, [leadSourceStatus.fetch, isAuthenticated]);
 
   const fetchSalesSetting = async () => {
     try {

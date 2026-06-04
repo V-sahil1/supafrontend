@@ -264,13 +264,13 @@ export default function Appointments() {
       title: (
         <div className="flex flex-col gap-1">
           <span>Title</span>
-          <Input
+          {/* <Input
             size="middle"
             value={titleFilter}
             placeholder="Search title…"
             onChange={e => setTitleFilter(e.target.value)}
             onClick={e => e.stopPropagation()}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'title',
@@ -286,13 +286,13 @@ export default function Appointments() {
       title: (
         <div className="flex flex-col gap-1">
           <span>Location</span>
-          <Input
+          {/* <Input
             size="middle"
             value={locationTextFilter}
             placeholder="Search location…"
             onChange={e => setLocationTextFilter(e.target.value)}
             onClick={e => e.stopPropagation()}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'locationText',
@@ -309,14 +309,14 @@ export default function Appointments() {
       title: (
         <div className="flex flex-col gap-1">
           <span>Date</span>
-          <DateFilterDropdown
+          {/* <DateFilterDropdown
             onFilter={handleDateFilter}
             onClear={() => {
               setDateFrom(undefined);
               setDateTo(undefined);
               setDateFilterSource(null);
             }}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'date',
@@ -340,10 +340,10 @@ export default function Appointments() {
       title: (
         <div className="flex flex-col gap-1">
           <span>Assignee</span>
-          <AssigneeSelect
+          {/* <AssigneeSelect
             value={assigneeFilter}
             onChange={(value: string) => setAssigneeFilter(value || undefined)}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'selectUsers',
@@ -490,12 +490,12 @@ export default function Appointments() {
           footer={
             isLoadingMore
               ? () => (
-                  <div className="flex justify-center py-3">
-                    <Spin size="small" tip="Loading more…" />
-                  </div>
-                )
+                <div className="flex justify-center py-3">
+                  <Spin size="small" tip="Loading more…" />
+                </div>
+              )
               : !pagination.hasMore && appointment.length > 0
-              ? () => (
+                ? () => (
                   <div
                     className="text-center text-xs py-2"
                     style={{ color: 'var(--font-color-100)' }}
@@ -503,7 +503,7 @@ export default function Appointments() {
                     All {pagination.totalRecords} records loaded
                   </div>
                 )
-              : undefined
+                : undefined
           }
         />
       </div>

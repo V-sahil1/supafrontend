@@ -134,10 +134,10 @@ export const useSupplierColumns = (selectedSupplier, setSelectedSupplier, setDra
       title: (
         <div className="flex flex-col">
           <span>Supplier Name</span>
-          <Input
+          {/* <Input
             value={instantFilters.name}
             onChange={e => setParams({ name: e.target.value ?? '' })}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'companyName',
@@ -147,10 +147,10 @@ export const useSupplierColumns = (selectedSupplier, setSelectedSupplier, setDra
       title: (
         <div className="flex flex-col">
           <span>Email</span>
-          <Input
+          {/* <Input
             value={instantFilters.email}
             onChange={e => setParams({ email: e.target.value ?? '' })}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'emails',
@@ -161,7 +161,7 @@ export const useSupplierColumns = (selectedSupplier, setSelectedSupplier, setDra
       title: (
         <div className="flex flex-col">
           <span>Phone</span>
-          <Input
+          {/* <Input
             value={instantFilters?.phone}
             onChange={e => {
               const numericValue = e.target.value.replace(/[^0-9]/g, '');
@@ -173,7 +173,7 @@ export const useSupplierColumns = (selectedSupplier, setSelectedSupplier, setDra
                 e.preventDefault();
               }
             }}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'primaryPhone',
@@ -183,10 +183,10 @@ export const useSupplierColumns = (selectedSupplier, setSelectedSupplier, setDra
       title: (
         <div className="flex flex-col">
           <span>Website</span>
-          <Input
+          {/* <Input
             value={instantFilters.website}
             onChange={e => setParams({ website: e.target.value ?? '' })}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'website',
@@ -204,11 +204,11 @@ export const useSupplierColumns = (selectedSupplier, setSelectedSupplier, setDra
       title: (
         <div className="flex flex-col">
           <span>Type</span>
-          <Select
+          {/* <Select
             value={instantFilters.type}
             onChange={val => setParams({ type: val ?? '' })}
             options={[{ label: 'All', value: 'all' }, ...activeOptions]}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'supplierTypes',
@@ -222,7 +222,7 @@ export const useSupplierColumns = (selectedSupplier, setSelectedSupplier, setDra
       title: (
         <div className="flex flex-col">
           <span>Induction</span>
-          <Select
+          {/* <Select
             value={instantFilters.induction}
             onChange={val => setParams({ induction: val ?? '' })}
             options={[
@@ -230,7 +230,7 @@ export const useSupplierColumns = (selectedSupplier, setSelectedSupplier, setDra
               { value: 'yes', label: 'Yes' },
               { value: 'no', label: 'No' },
             ]}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'inductionPackReceived',
@@ -241,11 +241,11 @@ export const useSupplierColumns = (selectedSupplier, setSelectedSupplier, setDra
       title: (
         <div className="flex flex-col">
           <span>Status</span>
-          <StatusSelect
+          {/* <StatusSelect
             activeInactive={true}
             value={instantFilters.isActive}
             onChange={val => setParams({ isActive: val ?? '' })}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'status',

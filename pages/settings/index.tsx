@@ -105,10 +105,12 @@ const TABS = [
 export default function ProjectList() {
   const dispatch = useAppDispatch();
   const { status } = useAppSelector((state: any) => state.types);
+  const { isAuthenticated } = useAppSelector((state: any) => state.auth);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
+        if (!isAuthenticated) return;
         if (status.range === Status.IDLE) await dispatch(getRanges()).unwrap();
         if (status.dwellingType === Status.IDLE) await dispatch(getDwellingTypes()).unwrap();
       } catch (err: any) {
@@ -116,7 +118,7 @@ export default function ProjectList() {
       }
     };
     fetchData();
-  }, [dispatch, status]);
+  }, [dispatch, status, isAuthenticated]);
 
   return <TabLayout tabs={TABS} breadcrumbBase={{ link: 'Settings', url: '/settings' }} />;
 }

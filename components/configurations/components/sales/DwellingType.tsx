@@ -66,10 +66,11 @@ export const DwellingType: React.FC = () => {
         setError('Dwelling Type cannot be empty');
         return;
       }
-      delete editingRow?.dwellingTypeId;
+      const dataToSend = { ...editingRow };
+      delete dataToSend.dwellingTypeId;
       if (editingRow?.isNew) {
-        delete editingRow?.isNew;
-        await dispatch(createDwellingType(editingRow)).unwrap();
+        delete dataToSend.isNew;
+        await dispatch(createDwellingType(dataToSend)).unwrap();
         message.success('Dwelling Type created successfully');
       } else {
         if (editingRow.name !== dwellingType.find(item => item.dwellingTypeId === id)?.name) {
@@ -242,7 +243,7 @@ export const DwellingType: React.FC = () => {
           type="primary"
           icon={<IconPlus size={16} />}
           onClick={handleAdd}
-          disabled={!!editingRow}
+          disabled={status.create === Status.PENDING}
         >
           New
         </Button>

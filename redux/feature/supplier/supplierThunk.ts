@@ -89,9 +89,10 @@ export const createSupplier = createAsyncThunk(
   'supplier/create',
   async (payload: FormData, { rejectWithValue }) => {
     try {
-      const res = await apiWithFormDataMethods.post<
-        ApiResponse<{ supplier: Supplier; contacts: SupplierContact[] }>
-      >(API_ENDPOINTS.SUPPLIER, payload);
+      const res = await apiWithFormDataMethods.post<ApiResponse<Supplier>>(
+        API_ENDPOINTS.SUPPLIER,
+        payload
+      );
       return res.data;
     } catch (error) {
       return rejectWithValue(error.message);

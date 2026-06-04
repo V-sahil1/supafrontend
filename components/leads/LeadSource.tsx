@@ -30,6 +30,7 @@ export const LeadSource = () => {
   const { leadDetail } = useAppSelector((state: RootState) => state.lead);
   const isWinedLead = leadDetail?.lead?.opportunityOutcome === LeadStatus.WON;
   const { leadSource, status } = useAppSelector((state: RootState) => state.sales.leadSource);
+  const { isAuthenticated } = useAppSelector((state: RootState) => state.auth);
   const updateLeadStatusState = useAppSelector(
     (state: RootState) => state.lead.status.updateLeadSource
   );
@@ -59,7 +60,7 @@ export const LeadSource = () => {
 
   useEffect(() => {
     async function fetchLeadSource() {
-      if (status.fetch === Status.IDLE) {
+      if (isAuthenticated && status.fetch === Status.IDLE) {
         try {
           await dispatch(fetchAllleadSource({})).unwrap();
         } catch (error) {
@@ -68,7 +69,7 @@ export const LeadSource = () => {
       }
     }
     fetchLeadSource();
-  }, [status.fetch, dispatch]);
+  }, [status.fetch, dispatch, isAuthenticated]);
 
   const handleLeadSourceEdit = async (values: Partial<Lead>) => {
     try {

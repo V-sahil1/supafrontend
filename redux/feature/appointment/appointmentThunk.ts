@@ -3,6 +3,7 @@ import API_ENDPOINTS from '@lib/constants/apiEndpoints';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { ApiResponse } from '../auth/IAuthState';
 import { IAppointment, IAppointmentPagination, IAppointmentTabCounts } from './IAppointmentState';
+import dayjs from 'dayjs';
 
 export interface FetchAppointmentParams {
   page?: number;
@@ -33,11 +34,12 @@ export interface FetchAppointmentResponse {
 
 export const createAppointment = createAsyncThunk(
   'appointment/create',
-  async (payload: Partial<IAppointment>, { rejectWithValue }) => {
+  async (payload: Partial<IAppointment>, { dispatch, rejectWithValue }) => {
     try {
       const response = await api.post<ApiResponse<IAppointment>>(API_ENDPOINTS.APPOINTMENT, {
         data: payload,
       });
+      dispatch(fetchAppointmentTabCounts({ anchor_date: dayjs().format('YYYY-MM-DD') }));
       return response.data;
     } catch (error) {
       return rejectWithValue(error.message);
@@ -69,12 +71,13 @@ export const fetchAllAppointment = createAsyncThunk(
 
 export const updateAppointment = createAsyncThunk(
   'appointment/update',
-  async (payload: { data: Partial<IAppointment>; id: string }, { rejectWithValue }) => {
+  async (payload: { data: Partial<IAppointment>; id: string }, { dispatch, rejectWithValue }) => {
     try {
       const response = await api.put<ApiResponse<IAppointment>>(
         `${API_ENDPOINTS.APPOINTMENT}/${payload.id}`,
         { data: payload.data }
       );
+      dispatch(fetchAppointmentTabCounts({ anchor_date: dayjs().format('YYYY-MM-DD') }));
       return response.data;
     } catch (error) {
       return rejectWithValue(error.message);
@@ -84,9 +87,10 @@ export const updateAppointment = createAsyncThunk(
 
 export const deleteAppointment = createAsyncThunk(
   'appointment/delete',
-  async (id: string, { rejectWithValue }) => {
+  async (id: string, { dispatch, rejectWithValue }) => {
     try {
       const response = await api.delete<ApiResponse>(`${API_ENDPOINTS.APPOINTMENT}/${id}`);
+      dispatch(fetchAppointmentTabCounts({ anchor_date: dayjs().format('YYYY-MM-DD') }));
       return response.data;
     } catch (error) {
       return rejectWithValue(error.message);

@@ -1,19 +1,23 @@
-import { Button, Tooltip, Input, DatePicker, Upload,message } from 'antd';
+import { Button, Tooltip, Input, DatePicker, Upload, message } from 'antd';
 import { IconPaperclip, IconX, IconPencil, IconUpload, IconCheck } from '@tabler/icons-react';
 import dayjs from 'dayjs';
 import { useRouter } from 'next/router';
 import React, { useMemo, useState } from 'react';
 import { data as landLots } from 'data/landData';
 import { EstateStage, IEstate } from '@redux/feature/estate/IEstateState';
-import { useAppDispatch } from '@hooks/redux';
+import { useAppDispatch, useAppSelector } from '@hooks/redux';
 import { createEStateStage, updateEStateStage } from '@redux/feature/estate/estateThunk';
 import { formDataGenerator } from '@lib/utils/formDataGenerator';
 import { getUpdatedFields } from '@lib/utils/getUpdatedFields';
+import { Status } from '@lib/constants/enum';
+
 //todo: lot manage
 export const useEstateStagesColumns = (estate?: IEstate) => {
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const { status } = useAppSelector(state => state.estate);
   const [editingRow, setEditingRow] = useState<EstateStage | null>(null);
+  const isDisabled = status.stage.create === Status.PENDING;
 
   const handleDocumentUpload = (file: File) => {
     if (!editingRow) return false;
@@ -65,8 +69,9 @@ export const useEstateStagesColumns = (estate?: IEstate) => {
   const handleConfirm = async () => {
     try {
       if (editingRow?.estateStageId === '') {
-        delete editingRow?.estateStageId;
-        const formData = formDataGenerator({ ...editingRow, estateId: estate.estateId });
+        const dataToSend = { ...editingRow };
+        delete dataToSend.estateStageId;
+        const formData = formDataGenerator({ ...dataToSend, estateId: estate.estateId });
         await dispatch(createEStateStage(formData)).unwrap();
         message.success('Estate stage created successfully');
       } else {
@@ -101,6 +106,7 @@ export const useEstateStagesColumns = (estate?: IEstate) => {
             value={editingRow?.name}
             onChange={e => setEditingRow(prev => ({ ...prev, name: e.target.value }))}
             placeholder="Stage name"
+            disabled={isDisabled}
           />
         ) : (
           <span>{record.name}</span>
@@ -119,6 +125,7 @@ export const useEstateStagesColumns = (estate?: IEstate) => {
             }
             format={'DD-MM-YYYY'}
             className="w-full"
+            disabled={isDisabled}
           />
         ) : (
           <span>{dayjs(record.releaseDate).format('DD-MM-YYYY')}</span>
@@ -145,8 +152,9 @@ export const useEstateStagesColumns = (estate?: IEstate) => {
                   showUploadList={false}
                   beforeUpload={handleDocumentUpload}
                   accept=".pdf"
+                  disabled={isDisabled}
                 >
-                  <Button type="primary" size="small">
+                  <Button type="primary" size="small" disabled={isDisabled}>
                     <IconUpload size={14} />
                     <span className="ml-1">Add PDF</span>
                   </Button>
@@ -158,8 +166,8 @@ export const useEstateStagesColumns = (estate?: IEstate) => {
               <div className="space-y-1">
                 {documents?.map((doc, index) => (
                   <div
-                    key={index}
-                    className="flex items-center justify-between p-2 border rounded bg-gray-50"
+                     key={index}
+                     className="flex items-center justify-between p-2 border rounded bg-gray-50"
                   >
                     <div className="flex items-center gap-2 flex-1">
                       <IconPaperclip size={14} className="text-red-500" />
@@ -175,6 +183,7 @@ export const useEstateStagesColumns = (estate?: IEstate) => {
                         size="small"
                         onClick={() => handleRemoveDocument(index)}
                         title="Remove document"
+                        disabled={isDisabled}
                       >
                         <IconX size={12} />
                       </Button>
@@ -216,10 +225,10 @@ export const useEstateStagesColumns = (estate?: IEstate) => {
       render: (_, record: EstateStage) =>
         record.estateStageId === editingRow?.estateStageId ? (
           <div className="flex items-center gap-2">
-            <Button type="text" onClick={handleConfirm}>
+            <Button type="text" onClick={handleConfirm} loading={isDisabled}>
               <IconCheck size={18} className="text-green-600" />
             </Button>
-            <Button type="text" onClick={() => setEditingRow(null)}>
+            <Button type="text" onClick={() => setEditingRow(null)} disabled={isDisabled}>
               <IconX size={18} className="text-red-600" />
             </Button>
           </div>

@@ -61,7 +61,10 @@ export const QuatationItem: React.FC<QuatationItemProps> = React.memo(
       if (!priceItem?.quotationVersionItemId || !quantity || !onQuantityUpdate) return;
 
       try {
-        await onQuantityUpdate(item.priceListItemId, quantity);
+        await onQuantityUpdate(
+          item?.extraItem ? priceItem.quotationVersionItemId : (item.priceListItemId || priceItem.quotationVersionItemId),
+          quantity
+        );
       } catch (error) {
         // Revert to original quantity on error
         setQuantity(Number(priceItem.quantity) || 1);

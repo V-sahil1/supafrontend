@@ -58,6 +58,52 @@ const getHeaders = async (refreshToken?: string): Promise<Record<string, string 
 
 let isRefreshing = false;
 
+const PUBLIC_PATHS = [
+  '/auth/sign-in',
+  '/auth/sign-up',
+  '/auth/accept-invite',
+  '/auth/reset-password',
+  '/auth/forgot-password',
+  '/auth/verify-email',
+  '/approve',
+  '/external',
+  '/quotation/sign-complete',
+  '/signing-error',
+];
+
+const normalizePath = (path: string): string => {
+  if (path === '/') return path;
+  return path?.replace(/\/+$/, '');
+};
+
+const isPublicPath = (pathname: string): boolean => {
+  const normalized = normalizePath(pathname);
+  return (
+    PUBLIC_PATHS.includes(normalized) ||
+    normalized.startsWith('/external') ||
+    normalized.startsWith('/quotation/view') ||
+    normalized.startsWith('/approve')
+  );
+};
+
+const checkAuthAndBlock = async (url: string) => {
+  if (typeof window !== 'undefined') {
+    const pathname = window.location.pathname;
+    if (!isPublicPath(pathname)) {
+      const token = localStorage.getItem('accessToken');
+      const isLogoutRequest = url.includes('/logout');
+      if (!token && !isLogoutRequest) {
+        console.warn(`Blocked API request to ${url} on private page ${pathname} due to missing token.`);
+        throw {
+          message: 'Unauthorized: No token found',
+          status: 401,
+          data: {},
+        };
+      }
+    }
+  }
+};
+
 const api = async <T>(
   method: 'get' | 'post' | 'put' | 'patch' | 'delete',
   url: string,
@@ -67,6 +113,7 @@ const api = async <T>(
     headers?: ApiVariables;
   }
 ): Promise<T> => {
+  await checkAuthAndBlock(url);
   let headers = await getHeaders();
 
   try {
@@ -204,6 +251,7 @@ const apiWithFormData = async <T>(
   url: string,
   formData: FormData
 ): Promise<T> => {
+  await checkAuthAndBlock(url);
   const headers = await getHeaders();
   headers['Content-Type'] = 'multipart/form-data';
 

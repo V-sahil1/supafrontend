@@ -193,6 +193,7 @@ const LeadDetailsForm: React.FC<LeadDetailsFormProps> = ({
               placeholder="1234567890"
               minLength={10}
               maxLength={15}
+              onKeyDown={e => (e.key === 'ArrowUp' || e.key === 'ArrowDown') && e.preventDefault()}
               onKeyPress={e => {
                 if (!/[0-9]/.test(e.key)) {
                   e.preventDefault();
@@ -208,6 +209,7 @@ const LeadDetailsForm: React.FC<LeadDetailsFormProps> = ({
               placeholder="1234567890 (optional)"
               minLength={10}
               maxLength={15}
+              onKeyDown={e => (e.key === 'ArrowUp' || e.key === 'ArrowDown') && e.preventDefault()}
               onKeyPress={e => {
                 if (!/[0-9]/.test(e.key)) {
                   e.preventDefault();
@@ -340,7 +342,7 @@ const LeadDetailsForm: React.FC<LeadDetailsFormProps> = ({
                       type="text"
                       icon={<IconUserCheck size={18} />}
                       className="text-blue-600 hover:text-blue-800"
-                      onClick={() => {}}
+                      onClick={() => { }}
                     />
                   </div>
                 </div>

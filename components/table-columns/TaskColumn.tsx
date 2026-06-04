@@ -27,7 +27,7 @@ export const TaskColumn = (selectedTask, filters, setParams, setModalOpen, assig
       title: (
         <>
           <span>Name</span>
-          <Input value={filters.name} onChange={e => setParams({ name: e.target.value })} />
+          {/* <Input value={filters.name} onChange={e => setParams({ name: e.target.value })} /> */}
         </>
       ),
       dataIndex: 'name',
@@ -44,7 +44,7 @@ export const TaskColumn = (selectedTask, filters, setParams, setModalOpen, assig
       title: (
         <div className="flex flex-col">
           <span>Due Date</span>
-          <DateFilterDropdown
+          {/* <DateFilterDropdown
             onFilter={(type, dates) => {
               const dateString = dates ? `${dates[0].toISOString()},${dates[1].toISOString()}` : '';
               setParams({ dueDate: dateString });
@@ -52,7 +52,7 @@ export const TaskColumn = (selectedTask, filters, setParams, setModalOpen, assig
             onClear={() => {
               setParams({ dueDate: '' });
             }}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'dueDate',
@@ -64,10 +64,10 @@ export const TaskColumn = (selectedTask, filters, setParams, setModalOpen, assig
       title: (
         <div className="flex flex-col">
           <span>Priority</span>
-          <PrioritySelect
+          {/* <PrioritySelect
             value={filters.priority}
             onChange={value => setParams({ priority: value })}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'priority',
@@ -78,11 +78,11 @@ export const TaskColumn = (selectedTask, filters, setParams, setModalOpen, assig
       title: (
         <div className="flex flex-col">
           <span>Status</span>
-          <Select
+          {/* <Select
             value={filters.status}
             onChange={value => setParams({ status: value })}
             options={statusOptions}
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'status',
@@ -93,7 +93,7 @@ export const TaskColumn = (selectedTask, filters, setParams, setModalOpen, assig
       title: (
         <div className="flex min-w-[220px] flex-col">
           <span>Assignee</span>
-          <Select
+          {/* <Select
             mode="multiple"
             value={filters.assignedTo ? filters.assignedTo.split(',').filter(Boolean) : []}
             onChange={values => setParams({ assignedTo: values.join(',') })}
@@ -104,7 +104,7 @@ export const TaskColumn = (selectedTask, filters, setParams, setModalOpen, assig
             placeholder="Assignee"
             style={{ width: '100%' }}
             maxTagCount="responsive"
-          />
+          /> */}
         </div>
       ),
       dataIndex: 'assigneeName',

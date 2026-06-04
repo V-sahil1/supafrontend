@@ -50,6 +50,7 @@ const LeadActions = ({ leadId }: { leadId: string }) => {
     status: actionStatus,
   } = useAppSelector(state => state.action);
   const { leadDetail } = useAppSelector(state => state.lead);
+  const { isAuthenticated } = useAppSelector(state => state.auth);
   
   useEffect(() => {
     if (leadId) {
@@ -222,7 +223,7 @@ const LeadActions = ({ leadId }: { leadId: string }) => {
       }
     }
 
-    if (leadId && activeTab) {
+    if (leadId && activeTab && isAuthenticated) {
       fetchData();
     }
   }, [
@@ -239,11 +240,12 @@ const LeadActions = ({ leadId }: { leadId: string }) => {
     actionStatus,
     tagStatus,
     smsStatus,
+    isAuthenticated,
   ]);
 
   // Sync changes to All tab when switching to All tab or when individual states change
   useEffect(() => {
-    if (activeTab === 'All') {
+    if (activeTab === 'All' && isAuthenticated) {
       // Fetch comprehensive data for All tab
       const fetchAllData = async () => {
         try {
@@ -309,7 +311,7 @@ const LeadActions = ({ leadId }: { leadId: string }) => {
 
       fetchAllData();
     }
-  }, [activeTab, leadId, dispatch]);
+  }, [activeTab, leadId, dispatch, isAuthenticated]);
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
